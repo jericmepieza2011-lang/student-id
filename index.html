@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masbate Central Technical Institute / ID Registration</title>
+<style>
+/* --- keep all your original styles exactly --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0; padding: 0;
+    color: #fff; overflow-x: hidden;
+    background: #0a0a0a; position: relative;
+}
+body::before {
+    content: "";
+    position: fixed; top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle at 30% 30%, #ff00ff, transparent 25%) ,
+                radial-gradient(circle at 70% 50%, #00ffff, transparent 25%) ,
+                radial-gradient(circle at 50% 70%, #ffdc00, transparent 25%);
+    animation: neonMove 20s linear infinite; z-index: -1;
+}
+body::after {
+    content: "";
+    position: fixed; top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle at 40% 40%, #00ff00, transparent 20%) ,
+                radial-gradient(circle at 60% 60%, #ff0077, transparent 20%);
+    animation: neonMove2 30s linear infinite reverse;
+    z-index: -1; opacity: 0.6;
+}
+@keyframes neonMove {
+    0% { transform: translate(0,0) rotate(0deg) scale(1); }
+    25% { transform: translate(10%,5%) rotate(45deg) scale(1.1); }
+    50% { transform: translate(-5%,10%) rotate(90deg) scale(0.95); }
+    75% { transform: translate(5%,-5%) rotate(135deg) scale(1.05); }
+    100% { transform: translate(0,0) rotate(360deg) scale(1); }
+}
+@keyframes neonMove2 {
+    0% { transform: translate(0,0) rotate(0deg) scale(1); }
+    25% { transform: translate(-10%,5%) rotate(-45deg) scale(1.1); }
+    50% { transform: translate(5%,-10%) rotate(-90deg) scale(0.95); }
+    75% { transform: translate(-5%,5%) rotate(-135deg) scale(1.05); }
+    100% { transform: translate(0,0) rotate(-360deg) scale(1); }
+}
+.container { max-width: 1100px; margin: auto; padding: 20px; }
+.card {
+    background: rgba(0,0,0,0.8); padding: 25px 30px; border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3); color: #fff;
+}
+label { display: block; margin-top: 12px; font-weight: 500; }
+input, textarea, select {
+    width: 100%; padding: 8px 12px; margin-top: 5px;
+    border: 1px solid #00ffff; border-radius: 8px; font-size: 14px;
+    background: rgba(255,255,255,0.05); color: #fff; transition: border 0.3s, background 0.3s;
+}
+input:focus, textarea:focus, select:focus { border-color: #ff00ff; outline: none; background: rgba(255,255,255,0.15); }
+textarea { resize: vertical; min-height: 60px; }
+#signature-preview { margin-top:10px; max-width:300px; max-height:150px; display:none; border:2px solid #00ffff; border-radius:8px; }
+#signature-container { display:none; margin-top:10px; }
+button {
+    background-color: #00ffff; color: #000; border: none; padding: 10px 18px;
+    margin-top: 15px; border-radius: 8px; cursor: pointer; transition: background 0.3s, transform 0.2s; font-weight: 500;
+}
+button:hover { background-color: #ff00ff; color: #fff; transform: translateY(-2px); }
+button:disabled { background: #555; cursor: not-allowed; }
+@media (max-width: 768px) {
+    .card { padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h2>Masbate Central Technical Institute / ID Registration</h2>
+        <form id="studentForm">
+            <!-- Keep all form fields exactly as before -->
+            <h3>Personal Information</h3>
+            <label>Name of Student:<input type="text" name="name" required></label>
+            <label>Course:<input type="text" name="course" required></label>
+            <label>Major:
+                <select name="major" required>
+                    <option value="">Select Major</option>
+                    <option value="Automotive Technology">Automotive Technology</option>
+                    <option value="Electrical Technology">Electrical Technology</option>
+                    <option value="Electronics Technology">Electronics Technology</option>
+                    <option value="Computer Technology">Computer Technology</option>
+                </select>
+            </label>
+            <label>Year Level:<input type="text" name="yearLevel" required></label>
+            <label>ID No.:<input type="text" name="idNo" required></label>
+            <label>Address:<textarea name="address" required></textarea></label>
+            <label>Birthday:<input type="date" name="birthday" required></label>
+            <label>Sex:
+                <select name="sex" required>
+                    <option value="">Select</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </label>
+
+            <h3>In Case of Emergency</h3>
+            <label>Name:<input type="text" name="emergencyName" required></label>
+            <label>Address:<textarea name="emergencyAddress" required></textarea></label>
+            <label>Contact No.:<input type="text" name="emergencyContact" required></label>
+
+            <h3>Validity</h3>
+            <label>Semester:<input type="text" name="semester" required></label>
+            <label>Year:<input type="text" name="validityYear" required></label>
+
+            <h3>Signature</h3>
+            <button type="button" id="open-signature-btn">Sign Here</button>
+            <div id="signature-container">
+                <canvas id="signature-pad" width="500" height="200"></canvas>
+                <br>
+                <button type="button" onclick="clearSignature()">Clear</button>
+                <button type="button" onclick="saveSignature()">Save Signature</button>
+            </div>
+            <input type="hidden" name="signature" id="signature-data">
+            <img id="signature-preview" src="" alt="Signature preview">
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</div>
+
+<script>
+// Signature pad logic (keep same as before)
+const signatureContainer = document.getElementById('signature-container');
+const signatureBtn = document.getElementById('open-signature-btn');
+const canvas = document.getElementById('signature-pad');
+const ctx = canvas.getContext('2d');
+let drawing=false,lastX=0,lastY=0;
+
+signatureBtn.addEventListener('click',()=>{ signatureContainer.style.display='block'; });
+canvas.addEventListener('mousedown', e=>{ drawing=true; [lastX,lastY]=[e.offsetX,e.offsetY]; });
+canvas.addEventListener('mouseup', ()=>drawing=false);
+canvas.addEventListener('mouseout', ()=>drawing=false);
+canvas.addEventListener('mousemove', e=>{ 
+    if(!drawing) return; 
+    ctx.beginPath(); ctx.moveTo(lastX,lastY); ctx.lineTo(e.offsetX,e.offsetY);
+    ctx.strokeStyle="#00ffff"; ctx.lineWidth=2; ctx.stroke();
+    [lastX,lastY]=[e.offsetX,e.offsetY]; 
+});
+canvas.addEventListener('touchstart', e=>{ 
+    e.preventDefault(); drawing=true; 
+    const touch=e.touches[0]; const rect=canvas.getBoundingClientRect(); 
+    [lastX,lastY]=[touch.clientX-rect.left,touch.clientY-rect.top]; 
+});
+canvas.addEventListener('touchmove', e=>{ 
+    e.preventDefault(); if(!drawing) return; 
+    const touch=e.touches[0]; const rect=canvas.getBoundingClientRect(); 
+    const x=touch.clientX-rect.left; const y=touch.clientY-rect.top; 
+    ctx.beginPath(); ctx.moveTo(lastX,lastY); ctx.lineTo(x,y);
+    ctx.strokeStyle="#00ffff"; ctx.lineWidth=2; ctx.stroke(); [lastX,lastY]=[x,y]; 
+});
+canvas.addEventListener('touchend', ()=>drawing=false);
+
+function clearSignature(){ ctx.clearRect(0,0,canvas.width,canvas.height); }
+function saveSignature(){
+    const dataUrl=canvas.toDataURL('image/png');
+    document.getElementById('signature-data').value=dataUrl;
+    document.getElementById('signature-preview').src=dataUrl;
+    document.getElementById('signature-preview').style.display='block';
+    signatureContainer.style.display='none';
+}
+
+// NEW: Save form data to localStorage for admin.html
+document.getElementById('studentForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!document.getElementById('signature-data').value){
+        alert("Please sign before submitting!");
+        return;
+    }
+
+    const formData=new FormData(this);
+    let student={};
+    formData.forEach((v,k)=>student[k]=v);
+
+    let students=JSON.parse(localStorage.getItem('students')) || [];
+    students.push(student);
+    localStorage.setItem('students', JSON.stringify(students));
+
+    alert("Student registered successfully!");
+    this.reset();
+    document.getElementById('signature-preview').style.display='none';
+    clearSignature();
+
+    // Optional: redirect to admin page
+    // window.location.href='admin.html';
+});
+</script>
+</body>
+</html>
